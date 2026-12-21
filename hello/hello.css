@@ -398,6 +398,9 @@ code {
 
 /* DJ Stage Card (mirrors frederic.mistertwin.com Hero frame + live equalizer) */
 .stage-card {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
   padding: 12px;
   border-radius: 18px;
   background: linear-gradient(155deg, rgba(20, 42, 84, 0.94), rgba(8, 17, 36, 0.96));
@@ -409,7 +412,7 @@ code {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  aspect-ratio: 16 / 10.6;
+  aspect-ratio: 10 / 9.5;
   background: #040915;
 }
 
@@ -417,14 +420,14 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: 50% 14%;
 }
 
 .stage-photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 12, 27, 0.88) 4%, rgba(5, 12, 27, 0.14) 45%, transparent 74%);
+  background: linear-gradient(to top, rgba(5, 12, 27, 0.92) 4%, rgba(5, 12, 27, 0.28) 32%, transparent 62%);
 }
 
 .stage-caption {
@@ -872,8 +875,9 @@ code {
 
 .mock-img {
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: 50% 15%;
   border-radius: 8px;
   border: 1px solid rgba(223, 183, 83, 0.45);
 }

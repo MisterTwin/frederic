@@ -112,6 +112,7 @@
       g6: "Disco / Funk / Années 80",
       g7: "Pop & Club International",
       g8: "Piano-Bar & Lounge",
+      boothCaption: "Aux platines & au micro • Sonorisation et mix live en Israël",
       karaokeTitle: "Bonus Soirées & Galas : +54 000 titres Karaoké Live",
       karaokeDesc: "Idéal pour les soirées communautaires, anniversaires, séjours et événements d’entreprise en hébreu, français et anglais.",
 
@@ -325,6 +326,7 @@
       g6: "Disco / Funk / 80s",
       g7: "International Pop & Club",
       g8: "Piano-Bar & Lounge",
+      boothCaption: "Behind the decks & live on mic • Full DJ booth & vocals",
       karaokeTitle: "Gala & Party Bonus: 54,000+ Live Karaoke Tracks",
       karaokeDesc: "A huge crowd-pleaser for community nights, private birthdays, and corporate dinners in Hebrew, English, and French.",
 
@@ -537,6 +539,7 @@
       g6: "דיסקו / פאנק / שנות ה-80",
       g7: "פופ ודאנס בינלאומי",
       g8: "פיאנו-בר ולאונג׳",
+      boothCaption: "בעמדת הדיג׳יי ועל המיקרופון • סאונד ומיקס לייב בישראל",
       karaokeTitle: "בונוס לאירועים וגאלה: מעל 54,000 שירי קריוקי לייב",
       karaokeDesc: "להיט ענק לערבי קהילה, ימי הולדת, ערבי גיבוש ואירועים פרטיים בעברית, צרפתית ואנגלית.",
 
