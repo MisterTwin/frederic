@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="frederic.css?v=20261221">
+  <link rel="stylesheet" href="frederic.css?v=20261221b">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="de805d41-ca49-48cc-bfb9-9c2ba84ec25c"></script>
   <script type="application/ld+json">
   {
@@ -173,7 +173,7 @@
                   <strong data-i18n="stageName">DJ Fred — Frédéric Azoulay</strong>
                   <span data-i18n="stageSub">from Les Twin Brothers • DJ Live &amp; Chanteur</span>
                 </div>
-                <button type="button" class="stage-play-btn" data-video-id="MuxEdxNmFZc" data-video-i18n="v1Title" aria-label="Voir un extrait live" data-umami-event="frederic-video-play">
+                <button type="button" class="stage-play-btn" data-fb-video="https://www.facebook.com/fredericazoulaydj/videos/1302282228116740/" data-video-i18n="showreelModalTitle" aria-label="Voir le teaser officiel (0:29)" data-umami-event="frederic-showreel-play">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6,4 20,12 6,20"/></svg>
                 </button>
               </div>
@@ -235,6 +235,29 @@
           <div class="eyebrow center" data-i18n="videosEyebrow">En Images &amp; En Live</div>
           <h2 data-i18n-html="videosH2">Ambiances réelles <em>en Israël</em></h2>
           <p data-i18n="videosSub">Cliquez sur un extrait pour découvrir l’énergie de la piste, la voix en live et les moments de simha captés sur sa chaîne YouTube.</p>
+        </div>
+
+        <!-- FEATURED 29s PROMO SHOWREEL (FACEBOOK EMBED ON CLICK) -->
+        <div class="showreel-card">
+          <div class="showreel-stage" id="showreel-stage" data-fb-inline="https://www.facebook.com/fredericazoulaydj/videos/1302282228116740/">
+            <button type="button" class="showreel-facade" data-play-inline-showreel aria-label="Lancer le teaser officiel (0:29)" data-umami-event="frederic-showreel-play">
+              <img src="./img/frederic-profile.jpg" alt="Teaser officiel — Frédéric Azoulay DJ Live en Israël" width="1056" height="1066" loading="lazy">
+              <span class="showreel-tag" data-i18n="showreelBadge">Teaser Officiel • 0:29</span>
+              <span class="showreel-play-pulse">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">0:29</span>
+            </button>
+          </div>
+          <div class="showreel-copy">
+            <span class="card-badge" data-i18n="showreelBadge">Teaser Officiel • 0:29</span>
+            <h3 data-i18n-html="showreelTitle">Frédéric Azoulay en <em>29 secondes chrono</em></h3>
+            <p data-i18n="showreelDesc">Un aperçu ultra-rythmé de son énergie DJ Live, chant et animation pour vos mariages, bar-mitzvahs, hennés et anniversaires en Israël.</p>
+            <div class="showreel-actions">
+              <button type="button" class="btn btn-gold btn-sm" data-play-inline-showreel data-umami-event="frederic-showreel-play" data-i18n="showreelPlayBtn">▶ Lancer le teaser (0:29)</button>
+              <a href="https://www.facebook.com/fredericazoulaydj/videos/1302282228116740/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-umami-event="frederic-fb-click" data-i18n="showreelFbLink">Voir sur Facebook ↗</a>
+            </div>
+          </div>
         </div>
 
         <div class="video-grid">
@@ -648,6 +671,6 @@
     <a href="https://wa.me/972549093496" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" data-wa-quick data-umami-event="frederic-whatsapp-click" data-i18n="stickyWa">WhatsApp Direct</a>
   </div>
 
-  <script defer src="frederic.js?v=20261221b"></script>
+  <script defer src="frederic.js?v=20261221c"></script>
 </body>
 </html>

@@ -52,6 +52,12 @@
       videosEyebrow: "En Images & En Live",
       videosH2: "Ambiances réelles <em>en Israël</em>",
       videosSub: "Cliquez sur un extrait pour découvrir l’énergie de la piste, la voix en live et les moments de simha captés sur sa chaîne YouTube.",
+      showreelBadge: "Teaser Officiel • 0:29",
+      showreelTitle: "Frédéric Azoulay en <em>29 secondes chrono</em>",
+      showreelDesc: "Un aperçu ultra-rythmé de son énergie DJ Live, chant et animation pour vos mariages, bar-mitzvahs, hennés et anniversaires en Israël.",
+      showreelPlayBtn: "▶ Lancer le teaser (0:29)",
+      showreelFbLink: "Voir sur Facebook ↗",
+      showreelModalTitle: "Teaser Officiel — Frédéric Azoulay DJ Live (0:29)",
       v1Tag: "Dancefloor Simha",
       v1Title: "Ambiance Dancefloor & Bar-Mitzva",
       v1Desc: "Énergie maximale sur la piste : « La garantie d’une soirée inoubliable » (מובטח לכם ערב בלתי נשכח).",
@@ -266,6 +272,12 @@
       videosEyebrow: "Watch & Listen Live",
       videosH2: "Real moments <em>across Israel</em>",
       videosSub: "Click any clip to experience the dancefloor energy, live vocals, and simcha atmosphere straight from Frédéric’s YouTube channel.",
+      showreelBadge: "Official Showreel • 0:29",
+      showreelTitle: "Frédéric Azoulay in <em>29 High-Energy Seconds</em>",
+      showreelDesc: "A fast-paced glimpse of Frédéric’s Live DJ energy, vocals, and MC charisma for Jewish weddings, Bar Mitzvahs, Hennas, and private celebrations in Israel.",
+      showreelPlayBtn: "▶ Play Showreel (0:29)",
+      showreelFbLink: "Watch on Facebook ↗",
+      showreelModalTitle: "Official Showreel — Frédéric Azoulay Live DJ (0:29)",
       v1Tag: "Simcha Dancefloor",
       v1Title: "Bar Mitzvah & Dancefloor Energy",
       v1Desc: "Peak celebration energy on the dancefloor — guaranteed unforgettable night.",
@@ -479,6 +491,12 @@
       videosEyebrow: "צפו והקשיבו בלייב",
       videosH2: "רגעי שמחה אמיתיים <em>בישראל</em>",
       videosSub: "לחצו על סרטון כדי להרגיש את האנרגיה ברחבה, את השירה בלייב ואת האווירה מתוך ערוץ היוטיוב של פרדריק.",
+      showreelBadge: "קליפ תדמית רשמי • 0:29",
+      showreelTitle: "פרדריק אזולאי <em>ב-29 שניות של אנרגיה</em>",
+      showreelDesc: "טעימה קצבית ומהירה מהאנרגיה של פרדריק — דיג׳יי לייב, שירה והנחיה לחתונות, בר מצווה, חינה ואירועים פרטיים בישראל.",
+      showreelPlayBtn: "▶ הפעלת הקליפ (0:29)",
+      showreelFbLink: "צפייה בפייסבוק ↗",
+      showreelModalTitle: "קליפ תדמית רשמי — פרדריק אזולאי (0:29)",
       v1Tag: "רחבת ריקודים",
       v1Title: "אנרגיה ברחבה ובר מצווה",
       v1Desc: "מובטח לכם ערב בלתי נשכח — רחבה מלאה ושמחה אמיתית עד השעות הקטנות.",
@@ -752,7 +770,7 @@
     });
   }
 
-  // YouTube Lightbox Modal (youtube-nocookie.com)
+  // Video Lightbox Modal (YouTube nocookie + Facebook Official Video Embed) + Inline Showreel
   const videoModal = document.createElement("div");
   videoModal.id = "video-modal";
   videoModal.className = "modal-backdrop";
@@ -763,18 +781,39 @@
     '<div class="video-dialog">' +
     '  <div class="modal-header">' +
     '    <span class="modal-title" id="video-modal-title">Frédéric Azoulay — Live</span>' +
-    '    <button type="button" class="modal-close" data-close-video aria-label="Close">&times;</button>' +
+    '    <div class="modal-header-tools">' +
+    '      <a id="video-modal-ext" class="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer">Facebook ↗</a>' +
+    '      <button type="button" class="modal-close" data-close-video aria-label="Close">&times;</button>' +
+    "    </div>" +
     "  </div>" +
     '  <div class="video-iframe-wrap" id="video-modal-body"></div>' +
     "</div>";
   document.body.appendChild(videoModal);
 
   const videoTitle = videoModal.querySelector("#video-modal-title");
+  const videoExt = videoModal.querySelector("#video-modal-ext");
   const videoBody = videoModal.querySelector("#video-modal-body");
+
+  const buildFbIframe = (fbUrl, containerWidth) => {
+    const w = Math.max(300, Math.min(920, Math.round(containerWidth || 560)));
+    const h = Math.round((w * 316) / 560);
+    const iframe = document.createElement("iframe");
+    iframe.src =
+      "https://www.facebook.com/plugins/video.php?height=" + h +
+      "&href=" + encodeURIComponent(fbUrl) +
+      "&show_text=false&width=" + w + "&autoplay=true&t=0";
+    iframe.title = "Frédéric Azoulay — Teaser Officiel";
+    iframe.scrolling = "no";
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    return iframe;
+  };
 
   const openVideo = (videoId, title) => {
     if (!videoId) return;
     videoTitle.textContent = title || "Frédéric Azoulay — Live";
+    videoExt.classList.remove("is-visible");
+    videoBody.classList.remove("is-fb");
     const iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&modestbranding=1";
     iframe.title = videoTitle.textContent;
@@ -786,13 +825,57 @@
     document.body.style.overflow = "hidden";
   };
 
+  const openFbVideo = (fbUrl, title) => {
+    if (!fbUrl) return;
+    videoTitle.textContent = title || "Frédéric Azoulay — Teaser";
+    videoExt.setAttribute("href", fbUrl);
+    videoExt.textContent = (i18n[currentLang] && i18n[currentLang].showreelFbLink) || "Facebook ↗";
+    videoExt.classList.add("is-visible");
+    videoBody.classList.add("is-fb");
+    videoBody.innerHTML = "";
+    videoModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    const w = videoBody.clientWidth || Math.min(window.innerWidth - 40, 920);
+    videoBody.appendChild(buildFbIframe(fbUrl, w));
+  };
+
+  const activateInlineShowreel = () => {
+    const stage = document.getElementById("showreel-stage");
+    if (!stage) return;
+    const fbUrl = stage.getAttribute("data-fb-inline");
+    if (!fbUrl) return;
+    if (stage.querySelector("iframe")) {
+      stage.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const w = stage.clientWidth || 560;
+    stage.innerHTML = "";
+    stage.appendChild(buildFbIframe(fbUrl, w));
+  };
+
   const closeVideo = () => {
     videoModal.classList.remove("open");
     videoBody.innerHTML = "";
+    videoBody.classList.remove("is-fb");
+    videoExt.classList.remove("is-visible");
     document.body.style.overflow = "";
   };
 
   document.addEventListener("click", (e) => {
+    const inlineBtn = e.target.closest("[data-play-inline-showreel]");
+    if (inlineBtn) {
+      e.preventDefault();
+      activateInlineShowreel();
+      return;
+    }
+    const fbTrigger = e.target.closest("[data-fb-video]");
+    if (fbTrigger) {
+      e.preventDefault();
+      const titleKey = fbTrigger.getAttribute("data-video-i18n");
+      const title = (titleKey && i18n[currentLang] && i18n[currentLang][titleKey]) || "Frédéric Azoulay — Teaser";
+      openFbVideo(fbTrigger.getAttribute("data-fb-video"), title);
+      return;
+    }
     const trigger = e.target.closest("[data-video-id]");
     if (trigger) {
       e.preventDefault();
