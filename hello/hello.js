@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESPACE PRIVÉ DE TONTON FRED — frederic.mistertwin.com/hello/
+   PRÉSENTATION — frederic.mistertwin.com/hello/
    Self-contained Interactions (Dynamic Domain + Trilingual Preview + Email Fallback)
    ========================================================================== */
 (function () {
@@ -8,10 +8,7 @@
   const FRED_BASE = new URL("../", window.location.href).href;
   const KEVIN_EMAIL = "azoulay.kevin@gmail.com";
   const toastEl = document.getElementById("toast");
-  const confettiEl = document.getElementById("confetti");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let toastTimer;
-  let confettiTimer;
 
   function showToast(msg) {
     if (!toastEl) return;
@@ -19,26 +16,6 @@
     toastEl.textContent = msg;
     toastEl.classList.add("is-visible");
     toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2800);
-  }
-
-  function burstConfetti() {
-    if (!confettiEl || reducedMotion.matches) return;
-    clearTimeout(confettiTimer);
-    const colors = ["#DFB753", "#F8DF94", "#38BDF8", "#22C55E", "#FFFFFF"];
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 44; i++) {
-      const s = document.createElement("span");
-      s.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
-      s.style.setProperty("--size", (6 + Math.random() * 10).toFixed(0) + "px");
-      s.style.setProperty("--c", colors[i % colors.length]);
-      s.style.setProperty("--dx", (Math.random() * 220 - 110).toFixed(0) + "px");
-      s.style.setProperty("--rot", (360 + Math.random() * 720).toFixed(0) + "deg");
-      s.style.setProperty("--dur", (1.2 + Math.random() * 1.0).toFixed(2) + "s");
-      s.style.setProperty("--del", (Math.random() * 0.25).toFixed(2) + "s");
-      frag.appendChild(s);
-    }
-    confettiEl.replaceChildren(frag);
-    confettiTimer = setTimeout(() => confettiEl.replaceChildren(), 2700);
   }
 
   function resolveFredUrl(query) {
@@ -243,14 +220,5 @@
       copyText(val, copyRaw, "Copié ✓ " + val);
       return;
     }
-
-    if (e.target.closest("[data-celebrate]")) {
-      burstConfetti();
-    }
   });
-
-  const revealBtn = document.getElementById("reveal-btn");
-  if (revealBtn) {
-    revealBtn.addEventListener("click", () => burstConfetti());
-  }
 })();

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ESPACE PRIVÉ DE TONTON FRED — /frederic/hello/
-   100 % dans le thème graphique de /frederic/ (Midnight Tekhelet, Electric Blue,
-   DJ Booth Neon Emerald & Sacred Gold) — sauf l'encart 3 lignes d'Yves en Noir & Or
+   PRÉSENTATION — frederic.mistertwin.com/hello/
+   100 % dans le thème graphique de frederic.mistertwin.com (Midnight Tekhelet,
+   Electric Blue, DJ Booth Neon Emerald & Sacred Gold) — sauf l'encart 3 lignes d'Yves en Noir & Or
    ========================================================================== */
 
 :root {
@@ -102,7 +102,7 @@ code {
 }
 
 /* ==========================================================================
-   Sticky Header (matching /frederic/ Tekhelet & Electric Blue)
+   Sticky Header (matching frederic.mistertwin.com Tekhelet & Electric Blue)
    ========================================================================== */
 .topbar {
   position: sticky;
@@ -267,7 +267,7 @@ code {
 }
 
 /* ==========================================================================
-   Hero (DJ Booth Stage — True /frederic/ DNA)
+   Hero (DJ Booth Stage — True frederic.mistertwin.com DNA)
    ========================================================================== */
 .hero {
   position: relative;
@@ -396,7 +396,7 @@ code {
   font-size: 0.7rem;
 }
 
-/* DJ Stage Card (mirrors /frederic/ Hero frame + live equalizer) */
+/* DJ Stage Card (mirrors frederic.mistertwin.com Hero frame + live equalizer) */
 .stage-card {
   padding: 12px;
   border-radius: 18px;
@@ -613,7 +613,7 @@ code {
 }
 
 /* ==========================================================================
-   Single Smart Page Showcase (/frederic) + Optional Language Deep-Links
+   Single Smart Page Showcase (frederic.mistertwin.com) + Optional Language Deep-Links
    ========================================================================== */
 .main-link-card {
   display: flex;
@@ -1091,52 +1091,34 @@ code {
 
 /* Footer */
 .hello-footer {
-  padding: 42px 0 56px;
-  text-align: center;
+  padding: 30px 0 38px;
   border-top: 1px solid var(--border);
-  background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.14), var(--bg) 72%);
+  background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.10), var(--bg) 72%);
 }
 
-.footer-sig {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2rem, 4.2vw, 2.9rem);
-  font-weight: 600;
-  color: var(--text);
-  margin: 8px 0 6px;
+.hello-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.footer-domain {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--text-subtle);
 }
 
 .footer-from {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--gold-bright);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
 }
 
-/* Confetti & Toast */
-.confetti-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.confetti-layer span {
-  position: absolute;
-  top: -18px;
-  left: var(--x);
-  width: var(--size);
-  height: calc(var(--size) * 0.55);
-  background: var(--c);
-  border-radius: 2px;
-  animation: confetti-drop var(--dur) var(--del) ease-in forwards;
-}
-
-@keyframes confetti-drop {
-  from { transform: translateY(-6vh) rotate(0deg); opacity: 1; }
-  to { transform: translate(var(--dx), 108vh) rotate(var(--rot)); opacity: 0; }
-}
+/* Toast */
 
 .toast {
   position: fixed;
