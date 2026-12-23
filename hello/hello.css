@@ -1166,12 +1166,52 @@ code {
     width: calc(100% - 28px);
   }
 
+  .topbar-inner {
+    min-height: 58px;
+    gap: 8px;
+  }
+
+  .brand-lock {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .brand-title {
+    font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .brand-pill {
     display: none;
   }
 
+  .topbar-nav {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .top-pill:not(.is-primary) {
+    display: none;
+  }
+
+  .top-pill.is-primary {
+    padding: 6px 12px;
+    min-height: 34px;
+    font-size: 0.74rem;
+  }
+
   .hero {
-    padding: 28px 0 44px;
+    padding: 22px 0 42px;
+  }
+
+  .hero-top-row {
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 8.5vw, 2.8rem);
   }
 
   .section {
